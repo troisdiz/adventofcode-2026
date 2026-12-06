@@ -20,13 +20,13 @@ class TroisdizSubmission(SubmissionPy):
             else:
                 freqs[item_int] = 1 + freqs[item_int]
         count_list = [(count, item) for item, count in freqs.items()]
-        print(count_list)
+        # print(count_list)
         count_list.sort(reverse=True)
-        print(count_list)
+        # print(count_list)
         big1 = count_list[0][1]
         big2 = count_list[1][1]
         big3 = count_list[2][1]
-        print(big1, big2, big3)
+        # print(big1, big2, big3)
         return big1 * big2 * big3
 
 def test_troisdiz():
