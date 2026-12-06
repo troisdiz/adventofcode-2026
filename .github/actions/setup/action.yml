@@ -5,7 +5,7 @@ inputs:
   python-version:
     description: "Python version"
     required: false
-    default: "3.10"
+    default: "3.15"
   nim-version:
     description: "Nim version"
     required: false
@@ -13,11 +13,11 @@ inputs:
   clang-version:
     description: "Clang version"
     required: false
-    default: "16"
+    default: "23"
   deno-version:
     description: "Deno version"
     required: false
-    default: "v1.x"
+    default: "v2.x"
   zig-version:
     description: "Zig version"
     required: false
@@ -37,10 +37,7 @@ runs:
   # For new languages, see https://github.com/actions/runner-images/blob/5dd62e7/images/linux first
 
   - name: Install uv
-    uses: astral-sh/setup-uv@v6
-    with:
-      version: "0.8.22"
-      enable-cache: true
+    uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
 
   - name: deps-python
     run: uv sync --locked --all-extras --dev
@@ -50,7 +47,7 @@ runs:
     with:
       deno-version: ${{ inputs.deno-version }}
 
-  - uses: mlugg/setup-zig@v1
+  - uses: mlugg/setup-zig@v2
     with:
       version: ${{ inputs.zig-version }}
 
